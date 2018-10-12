@@ -44,15 +44,6 @@ public class IngredientController {
 		return ingredients;
 	}
 	
-	@RequestMapping(value = "/listIngredientsByRecette/{idRecette}", method = RequestMethod.GET,headers="Accept=application/json")
-	@CrossOrigin(origins = "*")
-	public List<Ingredient> listIngredientsByRecette(@PathVariable int idRecette)
-	{
-		Recette recette = new Recette();
-		recette.setIdRecette(idRecette);
-		List<Ingredient> ingredients = ingredientDao.findAllByrecette(idRecette);
-		return ingredients;
-	}
 	
 	@RequestMapping(value = "/ListIngredientLibelle/{name}", method = RequestMethod.GET,headers="Accept=application/json")
 	@CrossOrigin(origins = "*")

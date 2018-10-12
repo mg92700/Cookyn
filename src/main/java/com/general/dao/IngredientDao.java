@@ -13,7 +13,6 @@ public interface IngredientDao extends JpaRepository<Ingredient, Long> {
 	List<Ingredient> findAllWhereNom(String name);
 	
 	Ingredient findBylibelleIngredient(String libelleIngredient);
-	List<Ingredient>  findAllByrecette(int idRecette);
 	
 	@Query("SELECT l.libelleIngredient FROM Ingredient l WHERE l.catIngredient = ?1")
 	List<Ingredient> findAllWhereCat(String name);
