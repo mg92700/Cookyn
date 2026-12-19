@@ -19,6 +19,6 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      # compile le code et les tests ; les tests ne sont pas lancés car ils ont besoin d'une base MySQL
-      - name: Compilation
-        run: mvn -B -ntp test-compile package -DskipTests
+      # compile et lance les tests ; MySQL tourne dans Testcontainers (Docker est fourni par ubuntu-latest)
+      - name: Build et tests
+        run: mvn -B -ntp verify
