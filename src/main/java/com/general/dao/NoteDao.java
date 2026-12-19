@@ -2,9 +2,10 @@ package com.general.dao;
 
 import java.util.List;
 
-import javax.transaction.Transactional;
+import jakarta.transaction.Transactional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -26,6 +27,7 @@ public interface NoteDao extends JpaRepository<Note, Long> {
 	
 
     @Query(value = "insert into Note (user,recette,note) VALUES (:user,:recette,:note)", nativeQuery = true)
+    @Modifying
     @Transactional
     void AddNote(@Param("user") int user, @Param("recette") int recette,@Param("note") int note);
 	

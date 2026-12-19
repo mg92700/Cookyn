@@ -2,7 +2,7 @@ package com.general.dto;
 
 import java.util.Date;
 
-import org.jtransfo.MappedBy;
+import com.general.mapping.MappedBy;
 
 import com.general.model.User;
 

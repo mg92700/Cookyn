@@ -2,8 +2,8 @@ package com.general.dto;
 
 import java.util.Date;
 
-import org.jtransfo.MappedBy;
-import org.jtransfo.NotMapped;
+import com.general.mapping.MappedBy;
+import com.general.mapping.NotMapped;
 
 public class PlanningUserDto {
 	

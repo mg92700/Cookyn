@@ -1,6 +1,6 @@
 package com.general.dto;
 
-import org.jtransfo.MappedBy;
+import com.general.mapping.MappedBy;
 
 public class WhoDto {
 	
