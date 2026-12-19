@@ -4,10 +4,10 @@ import org.apache.commons.codec.binary.Base64;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.servlet.*;
-import javax.servlet.annotation.WebFilter;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.*;
+import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.Console;
 import java.io.IOException;
@@ -65,7 +65,7 @@ public class AuthenticationFilter implements Filter{
 	    	else
 	    //  StringTokenizer st = new StringTokenizer(Token);
 	    	{
-			 response.setStatus(HttpServletResponse.SC_FORBIDDEN,"Incorrecte");
+			 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Incorrecte");
 	    	}
 	    }
 	    	
@@ -82,7 +82,7 @@ public class AuthenticationFilter implements Filter{
          }
 
         else {
-       	 response.setStatus(HttpServletResponse.SC_FORBIDDEN,"Incorrecte");
+       	 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Incorrecte");
        	
        
        }

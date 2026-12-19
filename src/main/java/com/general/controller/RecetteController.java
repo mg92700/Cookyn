@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.jtransfo.JTransfo;
+import com.general.mapping.JTransfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
@@ -192,10 +192,10 @@ public class RecetteController {
 						List<Favoris> lstFavoris =favorisDao.findAllByRecette(recette);
 						List<Planning> lstPlanning=planningDao.findPlanningByRecette(recette);
 						List<RecetteIngredient> lstRecetteIngredient=recetteIngredientDao.findAllByrecette(recette);
-						planningDao.delete(lstPlanning);
-						favorisDao.delete(lstFavoris);
-						etapeDao.delete(lstEtape);
-						recetteIngredientDao.delete(lstRecetteIngredient);
+						planningDao.deleteAll(lstPlanning);
+						favorisDao.deleteAll(lstFavoris);
+						etapeDao.deleteAll(lstEtape);
+						recetteIngredientDao.deleteAll(lstRecetteIngredient);
 						recetteDao.delete(recette);
 						stats="Ok";
 						

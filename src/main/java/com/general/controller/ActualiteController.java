@@ -10,12 +10,12 @@ import java.util.List;
 import java.util.Map;
 
 import javax.management.relation.Relation;
-import javax.persistence.Column;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.persistence.Column;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -53,7 +53,6 @@ import com.general.model.RecetteIngredient;
 import com.general.model.User;
 import com.general.security.TokenSecurity;
 import com.general.service.CryptageService;
-import com.google.api.client.json.Json;
 
 @Controller
 @RestController

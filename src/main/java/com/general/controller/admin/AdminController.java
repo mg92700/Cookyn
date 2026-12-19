@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -193,19 +193,19 @@ public class AdminController {
 			//Actualite supprimer tous
 			//Planning supprimer tous
 			List<Favoris> listFavoris= favorisDao.findAllByUser(u);
-			favorisDao.delete(listFavoris);
+			favorisDao.deleteAll(listFavoris);
 			
 			List<Relation> listRelationUser= relationDao.findAllByUser(u);
-			relationDao.delete(listRelationUser);
+			relationDao.deleteAll(listRelationUser);
 			
 			List<Relation> listRelationUserFriend=relationDao.findAllByFriend(u);
-			relationDao.delete(listRelationUserFriend);
+			relationDao.deleteAll(listRelationUserFriend);
 			
 			List<Actualite> listActulite = actualiteDao.findAllByuser(u);
-			actualiteDao.delete(listActulite);
+			actualiteDao.deleteAll(listActulite);
 			
 			List<Planning> listPlanning= planningDao.findAllByuser(u);
-			planningDao.delete(listPlanning);
+			planningDao.deleteAll(listPlanning);
 			
 			User userDefault = userDao.findUserByIdUser(99999);
 			List<Recette> listRecette=  recetteDao.findAllByUser(u);
@@ -291,10 +291,10 @@ public class AdminController {
 			List<Favoris> lstFavoris =favorisDao.findAllByRecette(recette);
 			List<Planning> lstPlanning=planningDao.findPlanningByRecette(recette);
 			List<RecetteIngredient> lstRecetteIngredient=recetteIngredientDao.findAllByrecette(recette);
-			planningDao.delete(lstPlanning);
-			favorisDao.delete(lstFavoris);
-			etapeDao.delete(lstEtape);
-			recetteIngredientDao.delete(lstRecetteIngredient);
+			planningDao.deleteAll(lstPlanning);
+			favorisDao.deleteAll(lstFavoris);
+			etapeDao.deleteAll(lstEtape);
+			recetteIngredientDao.deleteAll(lstRecetteIngredient);
 			recetteDao.delete(recette);
 			
 		}

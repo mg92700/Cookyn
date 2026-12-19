@@ -1,13 +1,13 @@
 package com.general.dto;
 
-import javax.persistence.Column;
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlRootElement;
+import jakarta.persistence.Column;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlRootElement;
 
-import org.jtransfo.DomainClass;
-import org.jtransfo.MappedBy;
-import org.jtransfo.NotMapped;
+import com.general.mapping.DomainClass;
+import com.general.mapping.MappedBy;
+import com.general.mapping.NotMapped;
 
 import java.util.Date;
 

@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.jtransfo.JTransfo;
+import com.general.mapping.JTransfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -274,7 +274,7 @@ public class RelationController {
 //			for(int i=0; i< r.size(); i++) {
 //				relationDao.delete(r.get(i));
 //			}
-			relationDao.delete(r);
+			relationDao.deleteAll(r);
 			
 			Actualite actu = actualiteDao.findFollowByUser(user, idFriend);
 			actualiteDao.delete(actu);

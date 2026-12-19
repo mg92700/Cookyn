@@ -4,13 +4,13 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.Properties;
 
-import javax.mail.Message;
-import javax.mail.MessagingException;
-import javax.mail.PasswordAuthentication;
-import javax.mail.Session;
-import javax.mail.internet.AddressException;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeMessage;
+import jakarta.mail.Message;
+import jakarta.mail.MessagingException;
+import jakarta.mail.PasswordAuthentication;
+import jakarta.mail.Session;
+import jakarta.mail.internet.AddressException;
+import jakarta.mail.internet.InternetAddress;
+import jakarta.mail.internet.MimeMessage;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -89,7 +89,7 @@ public class EmailServiceImpl   {
     	   			System.out.println(loginEmail);
     	   			System.out.println(passWordEmail);
     	   			Session session = Session.getInstance(props,
-    	   			  new javax.mail.Authenticator() {
+    	   			  new jakarta.mail.Authenticator() {
     	   				protected PasswordAuthentication getPasswordAuthentication() {
     	   					return new PasswordAuthentication(loginEmail, passWordEmail);
     	   				}
@@ -108,7 +108,7 @@ public class EmailServiceImpl   {
     	   				
     	   				message.setContent(text, "text/html");
 
-    	   				javax.mail.Transport.send(message);
+    	   				jakarta.mail.Transport.send(message);
 
     	   				System.out.println("Done");
 
@@ -170,7 +170,7 @@ public class EmailServiceImpl   {
     	   			System.out.println(loginEmail);
     	   			System.out.println(passWordEmail);
     	   			Session session = Session.getInstance(props,
-    	   			  new javax.mail.Authenticator() {
+    	   			  new jakarta.mail.Authenticator() {
     	   				protected PasswordAuthentication getPasswordAuthentication() {
     	   					return new PasswordAuthentication(loginEmail, passWordEmail);
     	   				}
@@ -189,7 +189,7 @@ public class EmailServiceImpl   {
     	   				
     	   				message.setContent(text, "text/html");
 
-    	   				javax.mail.Transport.send(message);
+    	   				jakarta.mail.Transport.send(message);
 
     	   				System.out.println("Done");
 

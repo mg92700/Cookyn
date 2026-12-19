@@ -2,8 +2,7 @@ package com.general;
 
 import java.io.IOException;
 
-import org.jtransfo.JTransfo;
-import org.jtransfo.spring.JTransfoSpringFactory;
+import com.general.mapping.JTransfo;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
@@ -28,19 +27,11 @@ public class GeneralWebServiceApplication {
 		
 	}
 	
-	@Bean
-	@Scope("singleton")
-	public JTransfoSpringFactory jTransfoFactory() {
-							
-		JTransfoSpringFactory c = new JTransfoSpringFactory();
-		
-		return c;
-	}
 	
 	@Bean
 	@Scope("singleton")
 	public JTransfo jTransfo() {
 		
-		return this.jTransfoFactory().get();
+		return new JTransfo();
 	} 
 }
