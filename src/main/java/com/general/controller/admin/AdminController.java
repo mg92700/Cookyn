@@ -219,7 +219,7 @@ public class AdminController {
 			
 		
 			userDao.delete(u);
-			recetteDao.save(listRecette);
+			recetteDao.saveAll(listRecette);
 			
 		}
 		else 
